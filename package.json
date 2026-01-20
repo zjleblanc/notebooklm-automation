@@ -1,0 +1,12 @@
+{
+  "name": "notebooklm-automation",
+  "version": "1.0.0",
+  "description": "Playwright script to add Google Drive sources to NotebookLM",
+  "main": "add-sources.js",
+  "scripts": {
+    "start": "node add-sources.js"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0"
+  }
+}
