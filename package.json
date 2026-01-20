@@ -4,6 +4,7 @@
   "description": "Playwright script to add Google Drive sources to NotebookLM",
   "main": "add-sources.js",
   "scripts": {
+    "login": "node login.js",
     "start": "node add-sources.js"
   },
   "dependencies": {

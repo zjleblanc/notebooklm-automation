@@ -273,15 +273,12 @@ async function addGoogleDriveSources() {
     console.log('Navigating to NotebookLM...');
     await page.goto(NOTEBOOK_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
-    // Check if we need to sign in
+    // Check if sign-in is required
     if (page.url().includes('accounts.google.com')) {
-      console.log('\n⚠️  Google sign-in required.');
-      console.log('Please sign in manually in the browser window.');
-      console.log('The script will continue automatically after sign-in.\n');
-      
-      await page.waitForURL('**/notebooklm.google.com/**', { timeout: 300000 });
-      console.log('Sign-in successful! Continuing...');
-      await page.waitForLoadState('domcontentloaded');
+      console.error('\n❌ Not signed in to Google.');
+      console.log('Please run "npm run login" first to sign in.\n');
+      await browser.close();
+      process.exit(1);
     }
 
     console.log('Waiting for NotebookLM to load...');

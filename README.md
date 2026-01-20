@@ -24,24 +24,31 @@ Automate adding Google Drive files to NotebookLM notebooks. This script uses Pla
 
 ## Usage
 
-1. Run the script:
-   ```bash
-   npm run start
-   ```
+### Step 1: Sign in to Google (one-time setup)
 
-2. You'll be prompted for:
-   - **Notebook ID**: The ID from your NotebookLM URL  
-     Example: If your notebook URL is `https://notebooklm.google.com/notebook/abc123-def456`, the ID is `abc123-def456`
-   - **Folder Name**: The exact name of the Google Drive folder containing your files
+```bash
+npm run login
+```
 
-3. A browser window will open. On first run, you'll need to sign in to your Google account manually. The script will wait for you to complete sign-in and then continue automatically.
+This opens a browser window for you to sign in to your Google account. Your session is saved to `./browser-data` and reused for future runs.
 
-4. The script will:
-   - Navigate to your notebook
-   - Open the Google Drive picker
-   - Search for and open your folder
-   - Get the list of all files
-   - Add each file one by one
+### Step 2: Import files
+
+```bash
+npm run start
+```
+
+You'll be prompted for:
+- **Notebook ID**: The ID from your NotebookLM URL  
+  Example: If your notebook URL is `https://notebooklm.google.com/notebook/abc123-def456`, the ID is `abc123-def456`
+- **Folder Name**: The exact name of the Google Drive folder containing your files
+
+The script will:
+- Navigate to your notebook
+- Open the Google Drive picker
+- Search for and open your folder
+- Get the list of all files
+- Add each file one by one
 
 ## Example
 
@@ -71,18 +78,23 @@ Selected "Document 1.pdf"
 
 ## How It Works
 
-1. **Persistent Browser Session**: The script uses a persistent browser context stored in `./browser-data`. This means you only need to sign in once—subsequent runs will reuse your session.
+1. **Separate Login Flow**: The `login.js` script handles Google sign-in separately, saving the session to `./browser-data`. This keeps the import script focused and allows you to re-authenticate without re-running the full import.
 
-2. **File-by-File Import**: NotebookLM's UI doesn't support bulk file selection, so the script adds files one at a time by:
+2. **Persistent Browser Session**: Both scripts use a persistent browser context stored in `./browser-data`. Once you sign in, subsequent runs reuse your session.
+
+3. **File-by-File Import**: NotebookLM's UI doesn't support bulk file selection, so the script adds files one at a time by:
    - Opening the Add Source dialog
    - Selecting Google Drive
    - Searching for and opening the folder
    - Clicking on the specific file
    - Confirming the selection
 
-3. **Tracking Added Files**: The script tracks which files have been added to avoid duplicates during a single run.
+4. **Tracking Added Files**: The script tracks which files have been added to avoid duplicates during a single run.
 
 ## Troubleshooting
+
+### "Not signed in to Google"
+Run `npm run login` first to sign in and create the browser session.
 
 ### "Could not find Add Source button"
 The NotebookLM UI may have changed. Try refreshing the page or check if you're signed in.
@@ -93,8 +105,8 @@ Make sure the folder name matches exactly (case-sensitive). The folder must be a
 ### "Timeout exceeded" on page load
 The script uses `domcontentloaded` instead of `networkidle` because NotebookLM maintains persistent connections. If you still get timeouts, your network may be slow—the script will keep the browser open so you can continue manually.
 
-### Sign-in keeps being required
-Delete the `./browser-data` folder and run the script again to create a fresh session.
+### Session expired
+Delete the `./browser-data` folder and run `npm run login` again to create a fresh session.
 
 ## Notes
 
